@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens – Figma 393×852 (Bokningssystem) */
+:root {
+  --background: #ECECEC;
+  --foreground: #111827;
+  --color-black: #000000;
+  --color-text: #212121;
+  --color-placeholder: #868686;
+  --color-border: #BDBDBD;
+  --color-slot-border: #00695C;
+  --color-slot-selected-bg: #004D40;
+  --color-checkbox-border: #757575;
+  --color-checkbox-check: #004D40;
+  --btn-primary: #1D1D1D;
+  --btn-secondary: #3C3C3C;
+  --btn-border: rgba(255, 255, 255, 0.1);
+
+  /* Phone frame – wider than Figma 393 for better edge spacing */
+  --phone-w: 420px;
+  --phone-h: 852px;
+  --grid-gutter: 24px;
+  --content-w: 345px;
+  /* Phone view: edge spacing */
+  --grid-gutter-phone: 40px;
+  --btn-h: 48px;
+  --btn-bottom: 53px;
+  --slot-radius: 4.41212px;
+  --filter-radius: 8px;
+
+  /* Figma layout positions (top from frame) */
+  --figma-heading-top: 80px;
+  --figma-hero-top: 124px;
+  --figma-filter-top: 165px;
+  --figma-date-nav-top: 250px;
+  --figma-slot-grid-top: 298px;
+  --figma-btn-bottom-top: 751px;
+
+  /* Phone layout zones */
+  --header-h: 56px;
+  --footer-h: 101px;
+
+  /* Typography – Roboto, Figma spec */
+  --text-btn: 16px;
+  --text-body: 16px;
+  --text-label: 18px;
+  --text-input-label: 20px;
+  --text-slot: 14px;
+  --text-heading: 40px;
+  --text-hero: 80px;
+  --text-date: 16px;
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: -0.01em;
+}
+
+/* Phone view: scale down typography on short viewports */
+.phone-view {
+  --text-hero: clamp(2.5rem, 20.3vw, 80px);
+  --text-heading: clamp(1.5rem, 10.2vw, 40px);
+  --text-label: clamp(0.875rem, 4.6vw, 18px);
+  --text-slot: clamp(0.75rem, 3.56vw, 14px);
+  --text-btn: clamp(0.875rem, 4.1vw, 16px);
+  --text-date: clamp(0.875rem, 4.1vw, 16px);
+}
+
+/* Desktop view: comfortable reading, max content width */
+@media (min-width: 768px) {
+  :root {
+    --text-hero: 56px;
+    --text-heading: 36px;
+    --text-label: 18px;
+    --text-slot: 14px;
+    --text-btn: 16px;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.btn-text {
+  font-size: var(--text-btn);
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.input-text {
+  font-size: var(--text-label);
+  line-height: 100%;
+}
+
+.slot-text {
+  font-size: var(--text-slot);
+  line-height: 120%;
+}
+
+.heading-main {
+  font-size: var(--text-heading);
+}
+
+.heading-hero {
+  font-size: var(--text-hero);
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-black);
+}
+
+.label-input {
+  font-size: var(--text-input-label);
+  font-weight: 500;
+  line-height: 23px;
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text);
+}
+
+/* Phone layout grid */
+.phone-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--phone-w);
+  height: var(--phone-h);
+  grid-template-columns: 1fr;
+  grid-template-rows: var(--header-h) 1fr;
+  grid-template-areas:
+    "header"
+    "content";
+  overflow: hidden;
+}
+
+.phone-grid-header {
+  grid-area: header;
+  flex-shrink: 0;
+}
+
+.phone-grid-content {
+  grid-area: content;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "noEmit": false
+  },
+  "include": ["src/scripts/seed.ts", "src/lib/seed.ts", "src/lib/mongodb.ts", "src/models/**/*.ts"]
+}
